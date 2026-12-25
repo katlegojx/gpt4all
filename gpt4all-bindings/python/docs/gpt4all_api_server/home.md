@@ -21,6 +21,29 @@ The base URL used for the API server is `http://localhost:4891/v1` (or `http://l
 
 The server only accepts HTTP connections (not HTTPS) and only listens on localhost (127.0.0.1) (e.g. not to the IPv6 localhost address `::1`.)
 
+## Using GPT4All from FreeBuff
+
+FreeBuff can use a local GPT4All server through its OpenAI-compatible provider
+support.
+
+1. Download and select a chat model in GPT4All.
+2. Enable `"Enable Local API Server"` in GPT4All's Application settings.
+3. Keep the API server port at `4891`, or record the custom port you configure.
+4. In FreeBuff, add an OpenAI-compatible provider connection.
+5. Set the base URL to `http://localhost:4891/v1`.
+6. Leave the API key blank or use an arbitrary placeholder value. GPT4All does
+   not require an API key for its local server.
+7. Select a model using the name reported by `GET /v1/models`.
+
+For example:
+
+```bash
+curl http://localhost:4891/v1/models
+```
+
+GPT4All's local server is intentionally bound to localhost. It is not a remote
+provider and will not expose models outside the computer running GPT4All.
+
 ## Examples
 
 !!! note "Example GPT4All API calls"
